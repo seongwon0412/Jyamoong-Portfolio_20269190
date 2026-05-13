@@ -8,7 +8,7 @@ require('dotenv').config();
 
 const app = express();
 const PORT = process.env.PORT || 5000;
-const isDev = process.env.NODE_ENV !== 'production';
+const isDev = process.env.NODE_ENV !== 'production' && process.env.npm_lifecycle_event !== 'start';
 const frontendDir = isDev ? path.join(__dirname, '..', 'frontend') : __dirname;
 const frontendApp = next({ dev: isDev, dir: frontendDir });
 const handleNextRequests = frontendApp.getRequestHandler();
